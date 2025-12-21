@@ -23,4 +23,32 @@
       <% end %>
     </div>
   </div>
+
+  <% if doctor? %>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+      <h3 class="text-lg font-semibold text-white mb-3">Add Medicine</h3>
+      <%= form_with url: medicines_path, method: :post, class: "space-y-3" do |f| %>
+        <%= f.hidden_field :patient_id, value: @prescription.patient_id %>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div>
+            <%= f.label :name, "Medicine Name", class: "block text-sm text-slate-200 mb-1" %>
+            <%= f.text_field :name, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+          <div>
+            <%= f.label :dosage, class: "block text-sm text-slate-200 mb-1" %>
+            <%= f.text_field :dosage, placeholder: "e.g., 500mg", class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+          <div>
+            <%= f.label :frequency, class: "block text-sm text-slate-200 mb-1" %>
+            <%= f.text_field :frequency, placeholder: "e.g., Twice daily", class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+          <div>
+            <%= f.label :start_date, class: "block text-sm text-slate-200 mb-1" %>
+            <%= f.date_field :start_date, value: Date.today, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+        </div>
+        <%= f.submit "Add Medicine", class: "rounded-lg bg-emerald-400 text-slate-900 font-semibold px-4 py-2 hover:bg-emerald-300 transition" %>
+      <% end %>
+    </div>
+  <% end %>
 </div>

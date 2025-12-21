@@ -17,7 +17,11 @@ class MedicinesController < ApplicationController
   def create
     @medicine = (@patient ? @patient.medicines : Medicine).new(medicine_params)
     if @medicine.save
-      redirect_to @medicine, notice: "Medicine created"
+      if params[:from_prescription]
+        redirect_to prescription_path(params[:from_prescription]), notice: "Medicine added"
+      else
+        redirect_to @medicine, notice: "Medicine created"
+      end
     else
       render :new, status: :unprocessable_entity
     end

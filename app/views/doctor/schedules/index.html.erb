@@ -1,0 +1,24 @@
+<div class="max-w-6xl mx-auto px-6 py-10">
+  <div class="mb-6">
+    <p class="text-sm uppercase tracking-[0.2em] text-cyan-300">Doctor Dashboard</p>
+    <h1 class="text-2xl font-bold text-white">My Schedules</h1>
+  </div>
+
+  <% if @schedules.any? %>
+    <div class="grid md:grid-cols-2 gap-4">
+      <% @schedules.each do |schedule| %>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-slate-100">
+          <div class="font-semibold text-white text-lg"><%= schedule.day_of_week.titleize %></div>
+          <div class="text-sm text-slate-300 mt-2">
+            <div>Time: <span class="text-slate-100"><%= schedule.start_time.strftime("%I:%M %p") %> - <%= schedule.end_time.strftime("%I:%M %p") %></span></div>
+            <div>Max Patients: <span class="text-slate-100"><%= schedule.max_patients %></span></div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-300">
+      <p>No schedules set yet.</p>
+    </div>
+  <% end %>
+</div>

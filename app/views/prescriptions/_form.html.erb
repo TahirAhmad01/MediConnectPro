@@ -13,11 +13,11 @@
   <div class="grid md:grid-cols-2 gap-4">
     <div>
       <%= f.label :appointment_id, "Appointment", class: "block text-sm text-slate-200 mb-1" %>
-      <%= f.number_field :appointment_id, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      <%= f.number_field :appointment_id, value: params[:appointment_id], class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
     </div>
     <div>
       <%= f.label :patient_id, "Patient", class: "block text-sm text-slate-200 mb-1" %>
-      <%= f.collection_select :patient_id, Patient.order(:full_name), :id, :full_name, { include_blank: "Select" }, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      <%= f.collection_select :patient_id, Patient.order(:full_name), :id, :full_name, { include_blank: "Select", selected: params[:patient_id] }, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
     </div>
     <div class="md:col-span-2">
       <%= f.label :notes, class: "block text-sm text-slate-200 mb-1" %>

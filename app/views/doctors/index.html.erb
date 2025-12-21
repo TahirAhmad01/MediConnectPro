@@ -4,35 +4,71 @@
       <p class="text-sm uppercase tracking-[0.2em] text-emerald-300">Doctors</p>
       <h1 class="text-2xl font-bold text-white">Directory</h1>
     </div>
-    <%= link_to "New Doctor", new_doctor_path, class: "px-4 py-2 rounded-lg bg-emerald-400 text-slate-900 font-semibold hover:bg-emerald-300 transition" %>
+    <% if admin? %>
+      <%= link_to "New Doctor", new_doctor_path, class: "px-4 py-2 rounded-lg bg-emerald-400 text-slate-900 font-semibold hover:bg-emerald-300 transition" %>
+    <% end %>
   </div>
 
-  <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
-    <table class="min-w-full divide-y divide-slate-800 text-sm">
-      <thead class="bg-slate-900/80 text-slate-300">
-        <tr>
-          <th class="px-4 py-3 text-left">Name</th>
-          <th class="px-4 py-3 text-left">Specialization</th>
-          <th class="px-4 py-3 text-left">Phone</th>
-          <th class="px-4 py-3 text-left">Status</th>
-          <th class="px-4 py-3 text-right">Actions</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-800 text-slate-100">
-        <% @doctors.each do |doctor| %>
-          <tr>
-            <td class="px-4 py-3"><%= doctor.full_name %></td>
-            <td class="px-4 py-3"><%= doctor.specialization %></td>
-            <td class="px-4 py-3"><%= doctor.phone %></td>
-            <td class="px-4 py-3"><span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-xs"><%= doctor.status %></span></td>
-            <td class="px-4 py-3 text-right space-x-2">
-              <%= link_to "View", doctor, class: "text-emerald-300 hover:text-emerald-200" %>
-              <%= link_to "Edit", edit_doctor_path(doctor), class: "text-cyan-300 hover:text-cyan-200" %>
-              <%= button_to "Delete", doctor, method: :delete, data: { confirm: "Delete this doctor?" }, class: "text-rose-300 hover:text-rose-200" %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+  <div class="space-y-4">
+    <% @doctors.each do |doctor| %>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 flex items-center justify-between text-slate-100">
+        <div class="flex-1">
+          <div class="font-semibold text-white text-lg"><%= doctor.full_name %></div>
+          <div class="text-sm text-slate-300 mt-1"><%= doctor.specialization %></div>
+          <div class="text-sm text-slate-400 mt-1">
+            <span>Phone: <%= doctor.phone %></span> • 
+            <span>Chamber: <%= doctor.chamber %></span>
+          </div>
+          <div class="mt-2">
+            <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-xs"><%= doctor.status %></span>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <% if patient? && doctor.status == "approved" %>
+            <%= link_to "Book Appointment", "#", data: { doctor_id: doctor.id }, class: "book-appointment-btn px-4 py-2 rounded-lg bg-emerald-400 text-slate-900 font-semibold hover:bg-emerald-300 transition" %>
+          <% elsif admin? %>
+            <%= link_to "View", doctor, class: "text-emerald-300 hover:text-emerald-200" %>
+            <%= link_to "Edit", edit_doctor_path(doctor), class: "text-cyan-300 hover:text-cyan-200" %>
+            <%= button_to "Delete", doctor, method: :delete, data: { confirm: "Delete this doctor?" }, class: "text-rose-300 hover:text-rose-200" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
   </div>
 </div>
+
+<% if patient? %>
+  <div id="appointment-modal" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center" onclick="if(event.target === this) closeModal()">
+    <div class="max-w-md w-full mx-4 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+      <h2 class="text-xl font-bold text-white mb-4">Book Appointment</h2>
+      <%= form_with url: patient_appointments_path, method: :post, class: "space-y-4" do |f| %>
+        <%= f.hidden_field :doctor_id, id: "modal-doctor-id" %>
+        <div>
+          <%= f.label :appointment_date, "Select Date", class: "block text-sm text-slate-200 mb-1" %>
+          <%= f.date_field :appointment_date, min: Date.today, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+        </div>
+        <div class="flex gap-2">
+          <%= f.submit "Book Appointment", class: "flex-1 rounded-lg bg-emerald-400 text-slate-900 font-semibold px-4 py-2 hover:bg-emerald-300 transition" %>
+          <button type="button" onclick="closeModal()" class="flex-1 rounded-lg border border-slate-700 text-slate-200 px-4 py-2 hover:bg-slate-800">Cancel</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.book-appointment-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          const doctorId = this.dataset.doctorId;
+          document.getElementById('modal-doctor-id').value = doctorId;
+          document.getElementById('appointment-modal').classList.remove('hidden');
+        });
+      });
+    });
+
+    function closeModal() {
+      document.getElementById('appointment-modal').classList.add('hidden');
+    }
+  </script>
+<% end %>

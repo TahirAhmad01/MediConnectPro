@@ -1,0 +1,30 @@
+<div class="max-w-3xl mx-auto px-6 py-10 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-indigo-300">Appointment Details</p>
+      <h1 class="text-2xl font-bold text-white"><%= @appointment.appointment_date.strftime("%B %d, %Y") if @appointment.appointment_date %></h1>
+      <p class="text-slate-300">Dr. <%= @appointment.doctor&.full_name %></p>
+    </div>
+    <%= link_to "Back", patient_appointments_path, class: "px-4 py-2 rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900" %>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 divide-y divide-slate-800 text-slate-100">
+    <div class="p-4 grid md:grid-cols-2 gap-3">
+      <div><span class="text-slate-400 text-sm">Doctor</span><div class="text-white"><%= @appointment.doctor&.full_name %></div></div>
+      <div><span class="text-slate-400 text-sm">Specialization</span><div><%= @appointment.doctor&.specialization %></div></div>
+      <div><span class="text-slate-400 text-sm">Date</span><div><%= @appointment.appointment_date.strftime("%B %d, %Y") if @appointment.appointment_date %></div></div>
+      <div><span class="text-slate-400 text-sm">Status</span><div>
+        <span class="px-3 py-1 rounded-full text-xs <%= 
+          case @appointment.status
+          when 'pending' then 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/40'
+          when 'confirmed' then 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+          when 'completed' then 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
+          when 'canceled' then 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+          end
+        %>"><%= @appointment.status.titleize %></span>
+      </div></div>
+      <div><span class="text-slate-400 text-sm">Chamber</span><div><%= @appointment.doctor&.chamber %></div></div>
+      <div><span class="text-slate-400 text-sm">Phone</span><div><%= @appointment.doctor&.phone %></div></div>
+    </div>
+  </div>
+</div>

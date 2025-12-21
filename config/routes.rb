@@ -6,6 +6,18 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   root "home#index"
 
+  # Patient routes
+  get "patient/appointments", to: "patient/appointments#index", as: :patient_appointments
+  post "patient/appointments", to: "patient/appointments#create"
+  get "patient/appointments/:id", to: "patient/appointments#show", as: :patient_appointment
+  get "patient/medicines", to: "patient/medicines#index", as: :patient_medicines
+
+  # Doctor routes
+  get "doctor/appointments", to: "doctor/appointments#index", as: :doctor_appointments
+  patch "doctor/appointments/:id/accept", to: "doctor/appointments#accept", as: :doctor_accept_appointment
+  patch "doctor/appointments/:id/reject", to: "doctor/appointments#reject", as: :doctor_reject_appointment
+  get "doctor/schedules", to: "doctor/schedules#index", as: :doctor_schedules
+
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
