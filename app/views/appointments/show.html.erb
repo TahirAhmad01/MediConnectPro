@@ -1,0 +1,23 @@
+<div class="max-w-3xl mx-auto px-6 py-10 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-cyan-300">Appointment</p>
+      <h1 class="text-2xl font-bold text-white"><%= @appointment.appointment_date.strftime("%B %d, %Y") if @appointment.appointment_date %></h1>
+      <p class="text-slate-300"><%= @appointment.doctor&.full_name %> & <%= @appointment.patient&.full_name %></p>
+    </div>
+    <div class="space-x-2">
+      <%= link_to "Edit", edit_appointment_path(@appointment), class: "px-4 py-2 rounded-lg bg-cyan-400 text-slate-900 font-semibold hover:bg-cyan-300 transition" %>
+      <%= link_to "Back", appointments_path, class: "px-4 py-2 rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900" %>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 divide-y divide-slate-800 text-slate-100">
+    <div class="p-4 grid md:grid-cols-2 gap-3">
+      <div><span class="text-slate-400 text-sm">Doctor</span><div><%= @appointment.doctor&.full_name %></div></div>
+      <div><span class="text-slate-400 text-sm">Patient</span><div><%= @appointment.patient&.full_name %></div></div>
+      <div><span class="text-slate-400 text-sm">Date</span><div><%= @appointment.appointment_date.strftime("%b %d, %Y") if @appointment.appointment_date %></div></div>
+      <div><span class="text-slate-400 text-sm">Status</span><div><span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-xs"><%= @appointment.status %></span></div></div>
+      <div><span class="text-slate-400 text-sm">Schedule ID</span><div><%= @appointment.schedule_id %></div></div>
+    </div>
+  </div>
+</div>

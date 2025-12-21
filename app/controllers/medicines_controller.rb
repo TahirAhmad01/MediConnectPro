@@ -1,36 +1,39 @@
 class MedicinesController < ApplicationController
-  before_action :set_patient, only: %i[index create]
-  before_action :set_medicine, only: %i[show update destroy]
+  before_action :set_patient, only: %i[index new create]
+  before_action :set_medicine, only: %i[show edit update destroy]
 
   def index
-    medicines = @patient ? @patient.medicines : Medicine.all
-    render json: medicines
+    @medicines = @patient ? @patient.medicines : Medicine.all
   end
 
-  def show
-    render json: @medicine
+  def show; end
+
+  def new
+    @medicine = (@patient ? @patient.medicines : Medicine).new
   end
+
+  def edit; end
 
   def create
-    medicine = (@patient ? @patient.medicines : Medicine).new(medicine_params)
-    if medicine.save
-      render json: medicine, status: :created
+    @medicine = (@patient ? @patient.medicines : Medicine).new(medicine_params)
+    if @medicine.save
+      redirect_to @medicine, notice: "Medicine created"
     else
-      render json: { errors: medicine.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @medicine.update(medicine_params)
-      render json: @medicine
+      redirect_to @medicine, notice: "Medicine updated"
     else
-      render json: { errors: @medicine.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @medicine.destroy
-    head :no_content
+    redirect_to medicines_path, notice: "Medicine deleted"
   end
 
   private

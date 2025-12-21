@@ -1,34 +1,38 @@
 class BloodGroupsController < ApplicationController
-  before_action :set_blood_group, only: %i[show update destroy]
+  before_action :set_blood_group, only: %i[show edit update destroy]
 
   def index
-    render json: BloodGroup.all
+    @blood_groups = BloodGroup.order(:name)
   end
 
-  def show
-    render json: @blood_group
+  def show; end
+
+  def new
+    @blood_group = BloodGroup.new
   end
+
+  def edit; end
 
   def create
-    blood_group = BloodGroup.new(blood_group_params)
-    if blood_group.save
-      render json: blood_group, status: :created
+    @blood_group = BloodGroup.new(blood_group_params)
+    if @blood_group.save
+      redirect_to @blood_group, notice: "Blood group created"
     else
-      render json: { errors: blood_group.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @blood_group.update(blood_group_params)
-      render json: @blood_group
+      redirect_to @blood_group, notice: "Blood group updated"
     else
-      render json: { errors: @blood_group.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @blood_group.destroy
-    head :no_content
+    redirect_to blood_groups_path, notice: "Blood group deleted"
   end
 
   private

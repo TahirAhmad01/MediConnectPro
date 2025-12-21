@@ -1,34 +1,38 @@
 class DoctorsController < ApplicationController
-  before_action :set_doctor, only: %i[show update destroy]
+  before_action :set_doctor, only: %i[show edit update destroy]
 
   def index
-    render json: Doctor.all
+    @doctors = Doctor.includes(:user).order(created_at: :desc)
   end
 
-  def show
-    render json: @doctor
+  def show; end
+
+  def new
+    @doctor = Doctor.new
   end
+
+  def edit; end
 
   def create
-    doctor = Doctor.new(doctor_params)
-    if doctor.save
-      render json: doctor, status: :created
+    @doctor = Doctor.new(doctor_params)
+    if @doctor.save
+      redirect_to @doctor, notice: "Doctor created"
     else
-      render json: { errors: doctor.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @doctor.update(doctor_params)
-      render json: @doctor
+      redirect_to @doctor, notice: "Doctor updated"
     else
-      render json: { errors: @doctor.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @doctor.destroy
-    head :no_content
+    redirect_to doctors_path, notice: "Doctor deleted"
   end
 
   private

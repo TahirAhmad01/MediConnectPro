@@ -1,34 +1,38 @@
 class PatientsController < ApplicationController
-  before_action :set_patient, only: %i[show update destroy]
+  before_action :set_patient, only: %i[show edit update destroy]
 
   def index
-    render json: Patient.all
+    @patients = Patient.includes(:blood_group).order(created_at: :desc)
   end
 
-  def show
-    render json: @patient
+  def show; end
+
+  def new
+    @patient = Patient.new
   end
+
+  def edit; end
 
   def create
-    patient = Patient.new(patient_params)
-    if patient.save
-      render json: patient, status: :created
+    @patient = Patient.new(patient_params)
+    if @patient.save
+      redirect_to @patient, notice: "Patient created"
     else
-      render json: { errors: patient.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @patient.update(patient_params)
-      render json: @patient
+      redirect_to @patient, notice: "Patient updated"
     else
-      render json: { errors: @patient.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @patient.destroy
-    head :no_content
+    redirect_to patients_path, notice: "Patient deleted"
   end
 
   private

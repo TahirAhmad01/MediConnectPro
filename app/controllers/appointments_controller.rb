@@ -1,36 +1,39 @@
 class AppointmentsController < ApplicationController
-  before_action :set_patient, only: %i[index create]
-  before_action :set_appointment, only: %i[show update destroy]
+  before_action :set_patient, only: %i[index new create]
+  before_action :set_appointment, only: %i[show edit update destroy]
 
   def index
-    appointments = @patient ? @patient.appointments : Appointment.all
-    render json: appointments
+    @appointments = @patient ? @patient.appointments : Appointment.all
   end
 
-  def show
-    render json: @appointment
+  def show; end
+
+  def new
+    @appointment = (@patient ? @patient.appointments : Appointment).new
   end
+
+  def edit; end
 
   def create
-    appointment = (@patient ? @patient.appointments : Appointment).new(appointment_params)
-    if appointment.save
-      render json: appointment, status: :created
+    @appointment = (@patient ? @patient.appointments : Appointment).new(appointment_params)
+    if @appointment.save
+      redirect_to @appointment, notice: "Appointment created"
     else
-      render json: { errors: appointment.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @appointment.update(appointment_params)
-      render json: @appointment
+      redirect_to @appointment, notice: "Appointment updated"
     else
-      render json: { errors: @appointment.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @appointment.destroy
-    head :no_content
+    redirect_to appointments_path, notice: "Appointment deleted"
   end
 
   private

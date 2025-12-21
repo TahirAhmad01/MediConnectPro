@@ -1,0 +1,41 @@
+<%= form_with(model: doctor, class: "space-y-4") do |f| %>
+  <% if doctor.errors.any? %>
+    <div class="rounded-lg border border-rose-500/50 bg-rose-500/10 text-rose-100 p-3 text-sm">
+      <p class="font-semibold mb-2">Please fix the following:</p>
+      <ul class="list-disc list-inside space-y-1">
+        <% doctor.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div>
+      <%= f.label :user_id, "User", class: "block text-sm text-slate-200 mb-1" %>
+      <%= f.number_field :user_id, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :full_name, class: "block text-sm text-slate-200 mb-1" %>
+      <%= f.text_field :full_name, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :specialization, class: "block text-sm text-slate-200 mb-1" %>
+      <%= f.text_field :specialization, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :phone, class: "block text-sm text-slate-200 mb-1" %>
+      <%= f.text_field :phone, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :chamber, class: "block text-sm text-slate-200 mb-1" %>
+      <%= f.text_field :chamber, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+    </div>
+    <div>
+      <%= f.label :status, class: "block text-sm text-slate-200 mb-1" %>
+      <%= f.select :status, %w[pending approved rejected], {}, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+    </div>
+  </div>
+
+  <%= f.submit class: "rounded-lg bg-emerald-400 text-slate-900 font-semibold px-4 py-2 hover:bg-emerald-300 transition" %>
+<% end %>

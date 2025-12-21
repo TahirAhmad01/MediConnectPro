@@ -1,34 +1,38 @@
 class PrescriptionsController < ApplicationController
-  before_action :set_prescription, only: %i[show update destroy]
+  before_action :set_prescription, only: %i[show edit update destroy]
 
   def index
-    render json: Prescription.all
+    @prescriptions = Prescription.order(created_at: :desc)
   end
 
-  def show
-    render json: @prescription
+  def show; end
+
+  def new
+    @prescription = Prescription.new
   end
+
+  def edit; end
 
   def create
-    prescription = Prescription.new(prescription_params)
-    if prescription.save
-      render json: prescription, status: :created
+    @prescription = Prescription.new(prescription_params)
+    if @prescription.save
+      redirect_to @prescription, notice: "Prescription created"
     else
-      render json: { errors: prescription.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @prescription.update(prescription_params)
-      render json: @prescription
+      redirect_to @prescription, notice: "Prescription updated"
     else
-      render json: { errors: @prescription.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @prescription.destroy
-    head :no_content
+    redirect_to prescriptions_path, notice: "Prescription deleted"
   end
 
   private

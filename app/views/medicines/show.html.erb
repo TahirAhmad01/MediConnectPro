@@ -1,0 +1,23 @@
+<div class="max-w-3xl mx-auto px-6 py-10 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-indigo-300">Medicine</p>
+      <h1 class="text-2xl font-bold text-white"><%= @medicine.name %></h1>
+      <p class="text-slate-300"><%= @medicine.patient&.full_name %></p>
+    </div>
+    <div class="space-x-2">
+      <%= link_to "Edit", edit_medicine_path(@medicine), class: "px-4 py-2 rounded-lg bg-cyan-400 text-slate-900 font-semibold hover:bg-cyan-300 transition" %>
+      <%= link_to "Back", medicines_path, class: "px-4 py-2 rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900" %>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/60 divide-y divide-slate-800 text-slate-100">
+    <div class="p-4 grid md:grid-cols-2 gap-3">
+      <div><span class="text-slate-400 text-sm">Patient</span><div><%= @medicine.patient&.full_name %></div></div>
+      <div><span class="text-slate-400 text-sm">Dosage</span><div><%= @medicine.dosage %></div></div>
+      <div><span class="text-slate-400 text-sm">Frequency</span><div><%= @medicine.frequency %></div></div>
+      <div><span class="text-slate-400 text-sm">Start Date</span><div><%= @medicine.start_date&.strftime("%b %d, %Y") %></div></div>
+      <div><span class="text-slate-400 text-sm">End Date</span><div><%= @medicine.end_date&.strftime("%b %d, %Y") %></div></div>
+    </div>
+  </div>
+</div>

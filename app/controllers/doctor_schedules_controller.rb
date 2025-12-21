@@ -1,36 +1,39 @@
 class DoctorSchedulesController < ApplicationController
-  before_action :set_doctor, only: %i[index create]
-  before_action :set_schedule, only: %i[show update destroy]
+  before_action :set_doctor, only: %i[index new create]
+  before_action :set_schedule, only: %i[show edit update destroy]
 
   def index
-    schedules = @doctor ? @doctor.doctor_schedules : DoctorSchedule.all
-    render json: schedules
+    @doctor_schedules = @doctor ? @doctor.doctor_schedules : DoctorSchedule.all
   end
 
-  def show
-    render json: @schedule
+  def show; end
+
+  def new
+    @schedule = (@doctor ? @doctor.doctor_schedules : DoctorSchedule).new
   end
+
+  def edit; end
 
   def create
-    schedule = (@doctor ? @doctor.doctor_schedules : DoctorSchedule).new(schedule_params)
-    if schedule.save
-      render json: schedule, status: :created
+    @schedule = (@doctor ? @doctor.doctor_schedules : DoctorSchedule).new(schedule_params)
+    if @schedule.save
+      redirect_to @schedule, notice: "Schedule created"
     else
-      render json: { errors: schedule.errors.full_messages }, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
   def update
     if @schedule.update(schedule_params)
-      render json: @schedule
+      redirect_to @schedule, notice: "Schedule updated"
     else
-      render json: { errors: @schedule.errors.full_messages }, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
     @schedule.destroy
-    head :no_content
+    redirect_to doctor_schedules_path, notice: "Schedule deleted"
   end
 
   private
