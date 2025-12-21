@@ -8,4 +8,12 @@ class User < ApplicationRecord
 
   validates :email, presence: true, uniqueness: true, length: { maximum: 100 }
   validates :role, presence: true, inclusion: { in: VALID_ROLES }
+
+  before_validation :set_default_role, on: :create
+
+  private
+
+  def set_default_role
+    self.role ||= "patient"
+  end
 end

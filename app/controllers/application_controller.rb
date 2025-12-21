@@ -3,8 +3,13 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
     protect_from_forgery with: :null_session
 
+    before_action :authenticate_user!, unless: :devise_controller?
+
     rescue_from ActiveRecord::RecordNotFound do
-      render json: { error: "Not found" }, status: :not_found
+      respond_to do |format|
+        format.html { redirect_to root_path, alert: "Not found" }
+        format.json { render json: { error: "Not found" }, status: :not_found }
+      end
     end
 
   helper_method :current_user_role, :patient?, :doctor?, :admin?

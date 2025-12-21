@@ -2,6 +2,7 @@ class Doctor::AppointmentsController < ApplicationController
   before_action :authenticate_user!
   before_action :ensure_doctor
   before_action :set_doctor
+  before_action :authorize_doctor_portal
 
   def index
     @appointments = @doctor.appointments.includes(:patient).order(appointment_date: :desc)
@@ -33,5 +34,12 @@ class Doctor::AppointmentsController < ApplicationController
 
   def set_doctor
     @doctor = current_user.doctor || current_user.create_doctor(full_name: current_user.email)
+  end
+
+  def authorize_doctor_portal
+    authorize! :access, :doctor_portal
+    if @doctor.status != "approved"
+      redirect_to root_path, alert: "Your account is not approved yet"
+    end
   end
 end
