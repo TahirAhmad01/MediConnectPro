@@ -18,7 +18,36 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="antialiased">
+  <body class="antialiased bg-slate-950 text-slate-50">
+    <header class="sticky top-0 z-20 backdrop-blur bg-slate-950/70 border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <%= link_to "MadiConnect", root_path, class: "text-lg font-semibold text-white" %>
+
+        <nav class="flex items-center gap-3 text-sm">
+          <% if user_signed_in? %>
+            <%= link_to "Home", root_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
+            <%= link_to "Doctors", doctors_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
+            <%= link_to "Patients", patients_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
+            <%= link_to "Appointments", appointments_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
+            <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "px-4 py-2 rounded-full bg-rose-500 text-white hover:bg-rose-400 transition" %>
+          <% else %>
+            <%= link_to "Sign in", new_user_session_path, class: "px-4 py-2 rounded-full border border-emerald-300 text-emerald-200 hover:bg-emerald-900/40 transition" %>
+            <%= link_to "Create account", new_user_registration_path, class: "px-4 py-2 rounded-full bg-emerald-400 text-slate-900 font-semibold hover:bg-emerald-300 transition" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <div class="fixed top-20 left-0 right-0 flex justify-center pointer-events-none z-30">
+      <div class="space-y-2 w-full max-w-3xl px-4">
+        <% flash.each do |type, message| %>
+          <div class="pointer-events-auto rounded-xl px-4 py-3 text-sm text-white shadow-lg border border-white/10 <%= type.to_s == 'alert' ? 'bg-rose-600/90' : 'bg-emerald-600/90' %>">
+            <%= message %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
     <%= yield %>
   </body>
 </html>
