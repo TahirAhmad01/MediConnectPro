@@ -1,0 +1,74 @@
+<div class="min-h-screen bg-slate-950 text-slate-50">
+  <div class="max-w-6xl mx-auto px-6 py-12">
+    <header class="flex items-center justify-between mb-10">
+      <div>
+        <p class="text-sm uppercase tracking-[0.2em] text-emerald-300">Healthcare Connect</p>
+        <h1 class="text-3xl font-bold text-white">MadiConnect</h1>
+        <p class="text-slate-300 mt-1">One place for admins, doctors, and patients.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <%= link_to "Sign in", new_user_session_path, class: "px-4 py-2 rounded-full border border-emerald-300 text-emerald-200 hover:bg-emerald-900/40 transition" %>
+        <%= link_to "Create account", new_user_registration_path, class: "px-4 py-2 rounded-full bg-emerald-400 text-slate-900 font-semibold hover:bg-emerald-300 transition" %>
+      </div>
+    </header>
+
+    <section class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="p-6 rounded-2xl bg-gradient-to-b from-emerald-500/20 via-slate-900 to-slate-950 border border-emerald-500/40 shadow-lg">
+        <p class="text-emerald-200 text-sm mb-1">Admin</p>
+        <h2 class="text-xl font-semibold mb-2">Platform overview</h2>
+        <ul class="space-y-2 text-sm text-slate-200">
+          <li>Doctor approval & statuses</li>
+          <li>Patient directory</li>
+          <li>System metrics</li>
+        </ul>
+        <div class="mt-4 text-xs text-emerald-200">Tables: users, doctors, patients, appointments, prescriptions</div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-gradient-to-b from-cyan-500/20 via-slate-900 to-slate-950 border border-cyan-500/40 shadow-lg">
+        <p class="text-cyan-200 text-sm mb-1">Doctor</p>
+        <h2 class="text-xl font-semibold mb-2">Care delivery</h2>
+        <ul class="space-y-2 text-sm text-slate-200">
+          <li>Manage schedules & capacity</li>
+          <li>Upcoming appointments</li>
+          <li>Write prescriptions</li>
+        </ul>
+        <div class="mt-4 text-xs text-cyan-200">Tables: doctor_schedules, appointments, prescriptions</div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-gradient-to-b from-indigo-500/20 via-slate-900 to-slate-950 border border-indigo-500/40 shadow-lg">
+        <p class="text-indigo-200 text-sm mb-1">Patient</p>
+        <h2 class="text-xl font-semibold mb-2">My health</h2>
+        <ul class="space-y-2 text-sm text-slate-200">
+          <li>Book appointments</li>
+          <li>Prescription documents</li>
+          <li>Medicine tracking</li>
+        </ul>
+        <div class="mt-4 text-xs text-indigo-200">Tables: patients, appointments, prescriptions, medicines, blood_groups</div>
+      </div>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl border border-slate-700 bg-slate-900/60 shadow-inner">
+        <h3 class="text-lg font-semibold text-white">Quick links</h3>
+        <div class="mt-3 grid grid-cols-2 gap-3 text-sm">
+          <%= link_to "Dashboard health", rails_health_check_path, class: "px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition" %>
+          <%= link_to "Doctors", doctors_path, class: "px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition" %>
+          <%= link_to "Patients", patients_path, class: "px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition" %>
+          <%= link_to "Appointments", appointments_path, class: "px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition" %>
+          <%= link_to "Prescriptions", prescriptions_path, class: "px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition" %>
+          <%= link_to "Medicines", medicines_path, class: "px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 transition" %>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl border border-slate-700 bg-slate-900/60 shadow-inner">
+        <h3 class="text-lg font-semibold text-white">Onboarding steps</h3>
+        <ol class="mt-3 space-y-2 text-sm text-slate-200 list-decimal list-inside">
+          <li>Create an account, choose role (admin, doctor, patient).</li>
+          <li>Admins approve doctors; patients add profile + blood group.</li>
+          <li>Doctors set schedules; patients book appointments.</li>
+          <li>Doctors complete visits and issue prescriptions; patients track medicines.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</div>
