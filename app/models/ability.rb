@@ -14,6 +14,7 @@ class Ability
         can :read, Doctor, id: user.doctor&.id
         can :manage, Appointment, doctor_id: user.doctor&.id
         can :manage, Prescription, appointment: { doctor_id: user.doctor&.id }
+        can :manage, Medicine
       else
         cannot :access, :doctor_portal
       end

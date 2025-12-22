@@ -30,14 +30,15 @@
             <% if patient? %>
               <%= link_to "Find Doctors", doctors_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
               <%= link_to "My Appointments", patient_appointments_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
-              <%= link_to "My Medicines", patient_medicines_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
             <% elsif doctor? %>
               <%= link_to "My Appointments", doctor_appointments_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
               <%= link_to "My Schedule", doctor_schedules_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
+              <%= link_to "Medicines", medicines_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
               <%= link_to "Prescriptions", prescriptions_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
             <% elsif admin? %>
               <%= link_to "Doctors", doctors_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
               <%= link_to "Patients", patients_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
+              <%= link_to "Medicines", medicines_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
               <%= link_to "Users", users_path, class: "px-3 py-2 rounded-lg hover:bg-slate-900" %>
             <% end %>
             

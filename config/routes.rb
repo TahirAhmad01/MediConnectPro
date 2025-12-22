@@ -32,7 +32,6 @@ Rails.application.routes.draw do
     resources :appointments, only: %i[index create]
   end
   resources :appointments, only: %i[index show update destroy]
-  resources :medicines, only: %i[index show update destroy]
+  resources :medicines, only: %i[index show new create edit update destroy]
   resources :prescriptions
-  resources :medicines, only: %i[show update destroy]
 end
