@@ -3,14 +3,14 @@
 puts "Seeding users..."
 
 # Admin User
-admin_user = User.find_or_create_by!(email: "admin@madiconnect.com") do |u|
+admin_user = User.find_or_create_by!(email: "admin@MediConnect.com") do |u|
   u.password = "password123"
   u.password_confirmation = "password123"
   u.role = "admin"
 end
 
 # Doctor User + Profile
-doctor_user = User.find_or_create_by!(email: "doctor@madiconnect.com") do |u|
+doctor_user = User.find_or_create_by!(email: "doctor@MediConnect.com") do |u|
   u.password = "password123"
   u.password_confirmation = "password123"
   u.role = "doctor"
@@ -25,7 +25,7 @@ Doctor.find_or_create_by!(user: doctor_user) do |d|
 end
 
 # Patient User + Profile
-patient_user = User.find_or_create_by!(email: "patient@madiconnect.com") do |u|
+patient_user = User.find_or_create_by!(email: "patient@MediConnect.com") do |u|
   u.password = "password123"
   u.password_confirmation = "password123"
   u.role = "patient"

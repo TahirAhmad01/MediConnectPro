@@ -2,6 +2,7 @@ class PrescriptionMedicinesController < ApplicationController
   before_action :authenticate_user!
   before_action :ensure_doctor
   before_action :set_prescription
+  before_action :verify_doctor_owns_prescription
 
   def create
     @prescription_medicine = @prescription.prescription_medicines.new(prescription_medicine_params)
@@ -15,6 +16,13 @@ class PrescriptionMedicinesController < ApplicationController
   def destroy
     @prescription_medicine = PrescriptionMedicine.find(params[:id])
     prescription = @prescription_medicine.prescription
+    
+    # Verify doctor owns this prescription before deleting
+    unless prescription.doctor&.id == current_user.doctor&.id
+      redirect_to prescriptions_path, alert: "Access denied"
+      return
+    end
+    
     @prescription_medicine.destroy
     redirect_to prescription, notice: "Medicine removed from prescription"
   end
@@ -27,6 +35,12 @@ class PrescriptionMedicinesController < ApplicationController
 
   def ensure_doctor
     redirect_to root_path, alert: "Access denied" unless doctor?
+  end
+
+  def verify_doctor_owns_prescription
+    unless @prescription.doctor&.id == current_user.doctor&.id
+      redirect_to prescriptions_path, alert: "You can only modify your own prescriptions"
+    end
   end
 
   def prescription_medicine_params

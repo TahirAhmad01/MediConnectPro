@@ -1,10 +1,22 @@
 class PrescriptionsController < ApplicationController
   before_action :set_prescription, only: %i[show edit update destroy]
   before_action :set_collections, only: %i[new edit create update]
-  before_action :authorize_prescription_access, only: %i[show]
+  before_action :authorize_prescription_access, only: %i[show edit update destroy]
+  before_action :authorize_prescription_index, only: %i[index]
 
   def index
-    @prescriptions = Prescription.order(created_at: :desc)
+    if doctor?
+      # Doctors can only see their own prescriptions
+      @prescriptions = Prescription.joins(:appointment)
+                                   .where(appointments: { doctor_id: current_user.doctor.id })
+                                   .order(created_at: :desc)
+    elsif admin?
+      # Admins can see all prescriptions
+      @prescriptions = Prescription.order(created_at: :desc)
+    else
+      # Patients shouldn't access this route (they use patient/prescriptions)
+      redirect_to root_path, alert: "Access denied"
+    end
   end
 
   def show; end
@@ -48,14 +60,44 @@ class PrescriptionsController < ApplicationController
   end
 
   def set_collections
-    @appointments = Appointment.includes(:patient, :doctor).order(created_at: :desc)
-    @patients = Patient.order(:full_name)
+    if doctor?
+      # Doctors can only see their own appointments
+      @appointments = Appointment.includes(:patient, :doctor)
+                                 .where(doctor_id: current_user.doctor.id)
+                                 .order(created_at: :desc)
+      @patients = Patient.joins(:appointments)
+                        .where(appointments: { doctor_id: current_user.doctor.id })
+                        .distinct
+                        .order(:full_name)
+    else
+      # Admins see all
+      @appointments = Appointment.includes(:patient, :doctor).order(created_at: :desc)
+      @patients = Patient.order(:full_name)
+    end
   end
 
   def authorize_prescription_access
-    # Allow doctors/admins full access, patients can only see their own prescription
-    unless doctor? || admin? || (patient? && @prescription.patient_id == current_user.patient&.id)
-      redirect_to root_path, alert: "You can't access this page"
+    # Check if user can access this specific prescription
+    if doctor?
+      # Doctors can only access their own prescriptions
+      unless @prescription.doctor&.id == current_user.doctor&.id
+        redirect_to prescriptions_path, alert: "You can only access your own prescriptions"
+        return
+      end
+    elsif patient?
+      # Patients can only see their own prescriptions
+      unless @prescription.patient_id == current_user.patient&.id
+        redirect_to root_path, alert: "You can't access this prescription"
+        return
+      end
+    elsif !admin?
+      redirect_to root_path, alert: "Access denied"
+    end
+  end
+
+  def authorize_prescription_index
+    unless doctor? || admin?
+      redirect_to root_path, alert: "Access denied"
     end
   end
 end

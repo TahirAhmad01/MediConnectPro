@@ -19,6 +19,6 @@ end
 
 puts "\nSeed data created successfully!"
 puts "Login credentials:"
-puts "  Admin: admin@madiconnect.com / password123"
-puts "  Doctor: doctor@madiconnect.com / password123"
-puts "  Patient: patient@madiconnect.com / password123"
+puts "  Admin: admin@MediConnect.com / password123"
+puts "  Doctor: doctor@MediConnect.com / password123"
+puts "  Patient: patient@MediConnect.com / password123"
