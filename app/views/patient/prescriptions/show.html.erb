@@ -1,0 +1,75 @@
+<div class="max-w-6xl mx-auto px-6 py-10">
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-indigo-300">Prescription</p>
+      <h1 class="text-2xl font-bold text-white">Dr. <%= @prescription.appointment&.doctor&.full_name %></h1>
+    </div>
+    <div>
+      <%= link_to "Back", patient_prescriptions_path, class: "px-4 py-2 rounded-lg bg-slate-700 text-slate-100 font-semibold hover:bg-slate-600 transition" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Main Content -->
+    <div class="lg:col-span-2 space-y-6">
+      <!-- Prescription Info -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-slate-100">
+        <h2 class="text-lg font-semibold text-white mb-4">Prescription Details</h2>
+        
+        <div class="space-y-3">
+          <div>
+            <p class="text-sm text-slate-400">Appointment Date</p>
+            <p class="text-white">
+              <%= @prescription.appointment&.appointment_date.strftime("%B %d, %Y") if @prescription.appointment&.appointment_date %>
+            </p>
+          </div>
+
+          <% if @prescription.notes.present? %>
+            <div>
+              <p class="text-sm text-slate-400">Notes</p>
+              <p class="text-white"><%= @prescription.notes %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Medicines -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-slate-100">
+        <h2 class="text-lg font-semibold text-white mb-4">Prescribed Medicines</h2>
+        
+        <% if @prescription.medicines.any? %>
+          <div class="space-y-3">
+            <% @prescription.medicines.each do |medicine| %>
+              <div class="rounded-lg border border-slate-700 bg-slate-800/40 p-4">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <p class="font-semibold text-white"><%= medicine.name %></p>
+                    <p class="text-sm text-slate-400 mt-1">
+                      Dosage: <span class="text-slate-300"><%= medicine.dosage %></span>
+                    </p>
+                    <p class="text-sm text-slate-400">
+                      Frequency: <span class="text-slate-300"><%= medicine.frequency %></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-slate-400">No medicines prescribed yet.</p>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="space-y-6">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-slate-100">
+        <h3 class="font-semibold text-white mb-4">Doctor Information</h3>
+        <p class="text-white font-semibold"><%= @prescription.appointment&.doctor&.full_name %></p>
+        <p class="text-sm text-slate-400 mt-1"><%= @prescription.appointment&.doctor&.specialization %></p>
+        <p class="text-sm text-slate-400 mt-2"><%= @prescription.appointment&.doctor&.phone %></p>
+        <p class="text-sm text-slate-400"><%= @prescription.appointment&.doctor&.user&.email %></p>
+      </div>
+    </div>
+  </div>
+</div>

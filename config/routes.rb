@@ -11,6 +11,8 @@ Rails.application.routes.draw do
   post "patient/appointments", to: "patient/appointments#create"
   get "patient/appointments/:id", to: "patient/appointments#show", as: :patient_appointment
   get "patient/medicines", to: "patient/medicines#index", as: :patient_medicines
+  get "patient/prescriptions", to: "patient/prescriptions#index", as: :patient_prescriptions
+  get "patient/prescriptions/:id", to: "patient/prescriptions#show", as: :patient_prescription
 
   # Doctor routes
   get "doctor/appointments", to: "doctor/appointments#index", as: :doctor_appointments
