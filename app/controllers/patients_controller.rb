@@ -1,5 +1,7 @@
 class PatientsController < ApplicationController
   before_action :set_patient, only: %i[show edit update destroy]
+  before_action :block_manual_creation, only: %i[new create]
+  before_action :set_blood_groups, only: %i[edit update]
 
   def index
     @patients = Patient.includes(:blood_group).order(created_at: :desc)
@@ -8,18 +10,13 @@ class PatientsController < ApplicationController
   def show; end
 
   def new
-    @patient = Patient.new
+    redirect_to root_path, alert: "Patients are created from registration"
   end
 
   def edit; end
 
   def create
-    @patient = Patient.new(patient_params)
-    if @patient.save
-      redirect_to @patient, notice: "Patient created"
-    else
-      render :new, status: :unprocessable_entity
-    end
+    redirect_to root_path, alert: "Patients are created from registration"
   end
 
   def update
@@ -43,5 +40,13 @@ class PatientsController < ApplicationController
 
   def patient_params
     params.require(:patient).permit(:user_id, :blood_group_id, :full_name, :age, :gender, :phone, :address)
+  end
+
+  def block_manual_creation
+    redirect_to root_path, alert: "Patients are created from registration"
+  end
+
+  def set_blood_groups
+    @blood_groups = BloodGroup.order(:name)
   end
 end

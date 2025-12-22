@@ -1,0 +1,36 @@
+<div class="max-w-6xl mx-auto px-6 py-10">
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <p class="text-sm uppercase tracking-[0.2em] text-emerald-300">Users</p>
+      <h1 class="text-2xl font-bold text-white">All Users</h1>
+    </div>
+    <%= link_to "New User", new_user_path, class: "px-4 py-2 rounded-lg bg-emerald-400 text-slate-900 font-semibold hover:bg-emerald-300 transition" %>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60">
+    <table class="min-w-full divide-y divide-slate-800 text-sm">
+      <thead class="bg-slate-900/80 text-slate-300">
+        <tr>
+          <th class="px-4 py-3 text-left">Email</th>
+          <th class="px-4 py-3 text-left">Role</th>
+          <th class="px-4 py-3 text-left">Created</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800 text-slate-100">
+        <% @users.each do |user| %>
+          <tr>
+            <td class="px-4 py-3"><%= user.email %></td>
+            <td class="px-4 py-3"><%= user.role %></td>
+            <td class="px-4 py-3"><%= l(user.created_at, format: :short) if user.created_at %></td>
+            <td class="px-4 py-3 text-right space-x-2">
+              <%= link_to "View", user, class: "text-emerald-300 hover:text-emerald-200" %>
+              <%= link_to "Edit", edit_user_path(user), class: "text-cyan-300 hover:text-cyan-200" %>
+              <%= button_to "Delete", user, method: :delete, data: { confirm: "Delete this user?" }, class: "text-rose-300 hover:text-rose-200" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

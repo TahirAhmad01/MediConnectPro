@@ -17,7 +17,9 @@
     </div>
     <div>
       <%= f.label :blood_group_id, "Blood Group", class: "block text-sm text-slate-200 mb-1" %>
-      <%= f.number_field :blood_group_id, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      <%= f.collection_select :blood_group_id, @blood_groups, :id, :name,
+        { include_blank: "Select blood group" },
+        { class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" } %>
     </div>
     <div>
       <%= f.label :full_name, class: "block text-sm text-slate-200 mb-1" %>
@@ -29,7 +31,9 @@
     </div>
     <div>
       <%= f.label :gender, class: "block text-sm text-slate-200 mb-1" %>
-      <%= f.text_field :gender, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      <%= f.select :gender, [["Male", "male"], ["Female", "female"], ["Other", "other"]],
+        { include_blank: "Select gender" },
+        { class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" } %>
     </div>
     <div>
       <%= f.label :phone, class: "block text-sm text-slate-200 mb-1" %>
