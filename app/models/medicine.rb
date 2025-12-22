@@ -4,5 +4,4 @@ class Medicine < ApplicationRecord
 
   validates :name, presence: true
   validates :dosage, presence: true
-  validates :frequency, presence: true
 end

@@ -30,6 +30,6 @@ class PrescriptionMedicinesController < ApplicationController
   end
 
   def prescription_medicine_params
-    params.require(:prescription_medicine).permit(:medicine_id)
+    params.require(:prescription_medicine).permit(:medicine_id, :frequency, :start_date, :end_date)
   end
 end

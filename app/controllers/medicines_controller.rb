@@ -57,6 +57,6 @@ class MedicinesController < ApplicationController
   end
 
   def medicine_params
-    params.require(:medicine).permit(:name, :dosage, :frequency, :start_date, :end_date)
+    params.require(:medicine).permit(:name, :dosage)
   end
 end

@@ -23,6 +23,7 @@
               <%= @prescription.appointment&.appointment_date.strftime("%B %d, %Y") if @prescription.appointment&.appointment_date %>
             </p>
           </div>
+          
 
           <% if @prescription.notes.present? %>
             <div>
@@ -46,9 +47,13 @@
                     <p class="font-semibold text-white"><%= medicine.name %></p>
                     <p class="text-sm text-slate-400 mt-1">
                       Dosage: <span class="text-slate-300"><%= medicine.dosage %></span>
-                    </p>
-                    <p class="text-sm text-slate-400">
-                      Frequency: <span class="text-slate-300"><%= medicine.frequency %></span>
+                      <% pm = PrescriptionMedicine.find_by(prescription: @prescription, medicine: medicine) %>
+                      <% if pm&.frequency.present? %>
+                        • Frequency: <span class="text-slate-300"><%= PrescriptionMedicine::FREQUENCY_OPTIONS.to_h.invert[pm.frequency] || pm.frequency.humanize %></span>
+                      <% end %>
+                      <% if pm&.start_date.present? %>
+                        • Period: <span class="text-slate-300"><%= pm.start_date.strftime("%b %d, %Y") %> - <%= pm.end_date.present? ? pm.end_date.strftime("%b %d, %Y") : "Continue" %></span>
+                      <% end %>
                     </p>
                   </div>
                 </div>

@@ -15,6 +15,7 @@
     <div class="p-4 grid gap-3">
       <div><span class="text-slate-400 text-sm">Appointment ID</span><div><%= @prescription.appointment_id %></div></div>
       <div><span class="text-slate-400 text-sm">Patient</span><div><%= @prescription.patient&.full_name %></div></div>
+      
       <% if @prescription.notes.present? %>
         <div><span class="text-slate-400 text-sm">Notes</span><div class="whitespace-pre-wrap"><%= @prescription.notes %></div></div>
       <% end %>
@@ -33,8 +34,18 @@
             <div class="flex-1">
               <div class="font-semibold text-white"><%= medicine.name %></div>
               <div class="text-sm text-slate-300 mt-1">
-                <span>Dosage: <%= medicine.dosage %></span> • 
-                <span>Frequency: <%= medicine.frequency %></span>
+                <span>Dosage: <%= medicine.dosage %></span>
+                <% pm = PrescriptionMedicine.find_by(prescription: @prescription, medicine: medicine) %>
+                <% if pm&.frequency.present? %>
+                  • <span>
+                    Frequency: <%= PrescriptionMedicine::FREQUENCY_OPTIONS.to_h.invert[pm.frequency] || pm.frequency.humanize %>
+                  </span>
+                <% end %>
+                <% if pm&.start_date.present? %>
+                  • <span>
+                    Period: <%= pm.start_date.strftime("%b %d, %Y") %> - <%= pm.end_date.present? ? pm.end_date.strftime("%b %d, %Y") : "Continue" %>
+                  </span>
+                <% end %>
               </div>
             </div>
             <% if doctor? %>
@@ -60,6 +71,22 @@
             <%= select_tag "prescription_medicine[medicine_id]", 
               options_from_collection_for_select(Medicine.order(:name), :id, :name),
               { include_blank: "Choose a medicine", class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" } %>
+          </div>
+          <div>
+            <%= label_tag "prescription_medicine[frequency]", "Frequency", class: "block text-sm text-slate-200 mb-1" %>
+            <%= select_tag "prescription_medicine[frequency]",
+              options_for_select(PrescriptionMedicine::FREQUENCY_OPTIONS),
+              include_blank: "Select frequency",
+              class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+          <div>
+            <%= label_tag "prescription_medicine[start_date]", "Start Date", class: "block text-sm text-slate-200 mb-1" %>
+            <%= date_field_tag "prescription_medicine[start_date]", nil, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+          <div>
+            <%= label_tag "prescription_medicine[end_date]", "End Date", class: "block text-sm text-slate-200 mb-1" %>
+            <%= date_field_tag "prescription_medicine[end_date]", nil, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+            <p class="text-xs text-slate-400 mt-1">Leave blank for continue.</p>
           </div>
           <div class="flex items-end gap-2">
             <%= submit_tag "Add Medicine", class: "rounded-lg bg-emerald-400 text-slate-900 font-semibold px-4 py-2 hover:bg-emerald-300 transition" %>

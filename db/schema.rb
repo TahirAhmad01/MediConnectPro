@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_12_22_165410) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_22_183500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -62,9 +62,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_22_165410) do
   create_table "medicines", force: :cascade do |t|
     t.string "name", null: false
     t.string "dosage"
-    t.string "frequency"
-    t.date "start_date"
-    t.date "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -89,6 +86,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_22_165410) do
     t.bigint "medicine_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "frequency"
+    t.date "start_date"
+    t.date "end_date"
+    t.index ["frequency"], name: "index_prescription_medicines_on_frequency"
     t.index ["medicine_id"], name: "index_prescription_medicines_on_medicine_id"
     t.index ["prescription_id", "medicine_id"], name: "idx_on_prescription_id_medicine_id_6df436218d", unique: true
     t.index ["prescription_id"], name: "index_prescription_medicines_on_prescription_id"
@@ -101,6 +102,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_22_165410) do
     t.string "document_path", limit: 255
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "frequency"
+    t.date "start_date"
+    t.date "end_date"
     t.index ["appointment_id"], name: "index_prescriptions_on_appointment_id"
     t.index ["patient_id"], name: "index_prescriptions_on_patient_id"
   end
