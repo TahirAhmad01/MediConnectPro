@@ -11,10 +11,21 @@
   <% end %>
 
   <div class="grid md:grid-cols-2 gap-4">
-    <div>
-      <%= f.label :user_id, "User", class: "block text-sm text-slate-200 mb-1" %>
-      <%= f.number_field :user_id, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
-    </div>
+    <%= f.fields_for :user do |u| %>
+      <%= u.hidden_field :id %>
+      <div>
+        <%= u.label :email, "Doctor Email", class: "block text-sm text-slate-200 mb-1" %>
+        <%= u.email_field :email, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      </div>
+      <div>
+        <%= u.label :password, "Password", class: "block text-sm text-slate-200 mb-1" %>
+        <%= u.password_field :password, autocomplete: "new-password", class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      </div>
+      <div>
+        <%= u.label :password_confirmation, "Confirm Password", class: "block text-sm text-slate-200 mb-1" %>
+        <%= u.password_field :password_confirmation, autocomplete: "new-password", class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+      </div>
+    <% end %>
     <div>
       <%= f.label :full_name, class: "block text-sm text-slate-200 mb-1" %>
       <%= f.text_field :full_name, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>

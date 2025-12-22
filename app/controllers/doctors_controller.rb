@@ -10,6 +10,7 @@ class DoctorsController < ApplicationController
 
   def new
     @doctor = Doctor.new
+    @doctor.build_user
   end
 
   def edit; end
@@ -43,6 +44,7 @@ class DoctorsController < ApplicationController
   end
 
   def doctor_params
-    params.require(:doctor).permit(:user_id, :full_name, :specialization, :phone, :chamber, :status)
+    params.require(:doctor).permit(:full_name, :specialization, :phone, :chamber, :status,
+                                   user_attributes: %i[id email password password_confirmation])
   end
 end

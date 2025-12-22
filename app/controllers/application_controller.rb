@@ -12,6 +12,10 @@ class ApplicationController < ActionController::Base
       end
     end
 
+    rescue_from CanCan::AccessDenied do |_exception|
+      redirect_to root_path, alert: "You can't access this page"
+    end
+
   helper_method :current_user_role, :patient?, :doctor?, :admin?
 
   def current_user_role
