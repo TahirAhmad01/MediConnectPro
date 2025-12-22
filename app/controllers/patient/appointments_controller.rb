@@ -12,9 +12,13 @@ class Patient::AppointmentsController < ApplicationController
   end
 
   def create
-    @appointment = @patient.appointments.new(appointment_params)
+    attrs = appointment_params.to_h.symbolize_keys
+    attrs[:doctor_id] ||= params[:doctor_id]
+    attrs[:appointment_date] ||= params[:appointment_date]
+
+    @appointment = @patient.appointments.new(attrs)
     @appointment.status = "pending"
-    
+
     if @appointment.save
       redirect_to patient_appointments_path, notice: "Appointment requested successfully"
     else

@@ -19,6 +19,9 @@
             <span>Phone: <%= doctor.phone %></span> • 
             <span>Chamber: <%= doctor.chamber %></span>
           </div>
+          <% if doctor.doctor_schedules.any? %>
+            <div class="mt-2 text-xs text-slate-400">Schedules: <%= doctor.doctor_schedules.map { |s| "#{s.day_of_week.titleize} (#{s.start_time.strftime('%I:%M %p')} - #{s.end_time.strftime('%I:%M %p')})" }.join(', ') %></div>
+          <% end %>
           <div class="mt-2">
             <span class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-xs"><%= doctor.status %></span>
           </div>
@@ -41,11 +44,18 @@
   <div id="appointment-modal" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center" onclick="if(event.target === this) closeModal()">
     <div class="max-w-md w-full mx-4 rounded-2xl border border-slate-800 bg-slate-900 p-6">
       <h2 class="text-xl font-bold text-white mb-4">Book Appointment</h2>
-      <%= form_with url: patient_appointments_path, method: :post, class: "space-y-4" do |f| %>
+      <%= form_with scope: :appointment, url: patient_appointments_path, method: :post, class: "space-y-4" do |f| %>
         <%= f.hidden_field :doctor_id, id: "modal-doctor-id" %>
         <div>
           <%= f.label :appointment_date, "Select Date", class: "block text-sm text-slate-200 mb-1" %>
           <%= f.date_field :appointment_date, min: Date.today, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+        </div>
+        <div>
+          <label class="block text-sm text-slate-200 mb-1" for="modal-schedule-select">Choose Schedule</label>
+          <select name="appointment[schedule_id]" id="modal-schedule-select" class="w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2">
+            <option value="">Select a schedule</option>
+          </select>
+          <p id="schedule-hint" class="text-xs text-slate-400 mt-1">Select a doctor to load schedules.</p>
         </div>
         <div class="flex gap-2">
           <%= f.submit "Book Appointment", class: "flex-1 rounded-lg bg-emerald-400 text-slate-900 font-semibold px-4 py-2 hover:bg-emerald-300 transition" %>
@@ -56,19 +66,53 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    function attachBookingHandlers() {
       document.querySelectorAll('.book-appointment-btn').forEach(btn => {
+        if (btn.dataset.bound === 'true') return;
+        btn.dataset.bound = 'true';
         btn.addEventListener('click', function(e) {
           e.preventDefault();
           const doctorId = this.dataset.doctorId;
           document.getElementById('modal-doctor-id').value = doctorId;
+          loadSchedules(doctorId);
           document.getElementById('appointment-modal').classList.remove('hidden');
         });
       });
-    });
+    }
+
+    document.addEventListener('DOMContentLoaded', attachBookingHandlers);
+    document.addEventListener('turbo:load', attachBookingHandlers);
 
     function closeModal() {
       document.getElementById('appointment-modal').classList.add('hidden');
+    }
+
+    function loadSchedules(doctorId) {
+      const select = document.getElementById('modal-schedule-select');
+      const hint = document.getElementById('schedule-hint');
+      select.innerHTML = '<option value="">Loading schedules...</option>';
+      select.disabled = true;
+
+      fetch(`/doctors/${doctorId}/doctor_schedules.json`)
+        .then(resp => resp.json())
+        .then(data => {
+          if (!Array.isArray(data) || data.length === 0) {
+            select.innerHTML = '<option value="">No schedules available</option>';
+            hint.textContent = 'No schedules available for this doctor.';
+            return;
+          }
+          select.innerHTML = '<option value="">Select a schedule</option>' + data.map(s => {
+            const start = new Date(s.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const end = new Date(s.end_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            return `<option value="${s.id}">${s.day_of_week} (${start} - ${end})</option>`;
+          }).join('');
+          select.disabled = false;
+          hint.textContent = 'Pick a schedule slot for your visit.';
+        })
+        .catch(() => {
+          select.innerHTML = '<option value="">Could not load schedules</option>';
+          hint.textContent = 'Please try again or choose another doctor.';
+        });
     }
   </script>
 <% end %>

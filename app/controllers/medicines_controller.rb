@@ -3,22 +3,23 @@ class MedicinesController < ApplicationController
   before_action :set_medicine, only: %i[show edit update destroy]
 
   def index
-    @medicines = @patient ? @patient.medicines : Medicine.all
+    @medicines = Medicine.order(:name)
   end
 
   def show; end
 
   def new
-    @medicine = (@patient ? @patient.medicines : Medicine).new
+    @medicine = Medicine.new
   end
 
   def edit; end
 
   def create
-    @medicine = (@patient ? @patient.medicines : Medicine).new(medicine_params)
+    @medicine = Medicine.new(medicine_params)
     if @medicine.save
-      if params[:from_prescription]
-        redirect_to prescription_path(params[:from_prescription]), notice: "Medicine added"
+      from_prescription = params.dig(:medicine, :from_prescription)
+      if from_prescription.present?
+        redirect_to prescription_path(from_prescription), notice: "Medicine created and added"
       else
         redirect_to @medicine, notice: "Medicine created"
       end
@@ -36,8 +37,13 @@ class MedicinesController < ApplicationController
   end
 
   def destroy
+    prescription_id = params[:from_prescription]
     @medicine.destroy
-    redirect_to medicines_path, notice: "Medicine deleted"
+    if prescription_id.present?
+      redirect_to prescription_path(prescription_id), notice: "Medicine deleted"
+    else
+      redirect_to medicines_path, notice: "Medicine deleted"
+    end
   end
 
   private
@@ -51,6 +57,6 @@ class MedicinesController < ApplicationController
   end
 
   def medicine_params
-    params.require(:medicine).permit(:patient_id, :name, :dosage, :frequency, :start_date, :end_date)
+    params.require(:medicine).permit(:name, :dosage, :frequency, :start_date, :end_date)
   end
 end

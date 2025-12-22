@@ -17,6 +17,8 @@ Rails.application.routes.draw do
   patch "doctor/appointments/:id/accept", to: "doctor/appointments#accept", as: :doctor_accept_appointment
   patch "doctor/appointments/:id/reject", to: "doctor/appointments#reject", as: :doctor_reject_appointment
   get "doctor/schedules", to: "doctor/schedules#index", as: :doctor_schedules
+  post "doctor/schedules", to: "doctor/schedules#create"
+  delete "doctor/schedules/:id", to: "doctor/schedules#destroy", as: :doctor_schedule
 
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
@@ -33,5 +35,7 @@ Rails.application.routes.draw do
   end
   resources :appointments, only: %i[index show update destroy]
   resources :medicines, only: %i[index show new create edit update destroy]
-  resources :prescriptions
+  resources :prescriptions do
+    resources :prescription_medicines, only: %i[create destroy]
+  end
 end

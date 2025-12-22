@@ -4,6 +4,13 @@ class DoctorSchedulesController < ApplicationController
 
   def index
     @doctor_schedules = @doctor ? @doctor.doctor_schedules : DoctorSchedule.all
+
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: @doctor_schedules.as_json(only: %i[id day_of_week start_time end_time max_patients])
+      end
+    end
   end
 
   def show; end

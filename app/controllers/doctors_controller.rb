@@ -3,7 +3,7 @@ class DoctorsController < ApplicationController
   before_action :set_doctor, only: %i[show edit update destroy]
 
   def index
-    @doctors = Doctor.includes(:user).order(created_at: :desc)
+    @doctors = Doctor.includes(:user, :doctor_schedules).order(created_at: :desc)
   end
 
   def show; end

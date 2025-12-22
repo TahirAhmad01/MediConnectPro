@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_12_21_010000) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_22_165410) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -60,7 +60,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_21_010000) do
   end
 
   create_table "medicines", force: :cascade do |t|
-    t.bigint "patient_id", null: false
     t.string "name", null: false
     t.string "dosage"
     t.string "frequency"
@@ -68,7 +67,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_21_010000) do
     t.date "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["patient_id"], name: "index_medicines_on_patient_id"
   end
 
   create_table "patients", force: :cascade do |t|
@@ -84,6 +82,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_21_010000) do
     t.index ["blood_group_id"], name: "index_patients_on_blood_group_id"
     t.index ["gender"], name: "index_patients_on_gender"
     t.index ["user_id"], name: "index_patients_on_user_id"
+  end
+
+  create_table "prescription_medicines", force: :cascade do |t|
+    t.bigint "prescription_id", null: false
+    t.bigint "medicine_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["medicine_id"], name: "index_prescription_medicines_on_medicine_id"
+    t.index ["prescription_id", "medicine_id"], name: "idx_on_prescription_id_medicine_id_6df436218d", unique: true
+    t.index ["prescription_id"], name: "index_prescription_medicines_on_prescription_id"
   end
 
   create_table "prescriptions", force: :cascade do |t|
@@ -116,9 +124,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_21_010000) do
   add_foreign_key "appointments", "patients"
   add_foreign_key "doctor_schedules", "doctors"
   add_foreign_key "doctors", "users"
-  add_foreign_key "medicines", "patients"
   add_foreign_key "patients", "blood_groups"
   add_foreign_key "patients", "users"
+  add_foreign_key "prescription_medicines", "medicines"
+  add_foreign_key "prescription_medicines", "prescriptions"
   add_foreign_key "prescriptions", "appointments"
   add_foreign_key "prescriptions", "patients"
 end

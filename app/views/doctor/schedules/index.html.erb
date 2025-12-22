@@ -4,21 +4,56 @@
     <h1 class="text-2xl font-bold text-white">My Schedules</h1>
   </div>
 
-  <% if @schedules.any? %>
-    <div class="grid md:grid-cols-2 gap-4">
-      <% @schedules.each do |schedule| %>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 text-slate-100">
-          <div class="font-semibold text-white text-lg"><%= schedule.day_of_week.titleize %></div>
-          <div class="text-sm text-slate-300 mt-2">
-            <div>Time: <span class="text-slate-100"><%= schedule.start_time.strftime("%I:%M %p") %> - <%= schedule.end_time.strftime("%I:%M %p") %></span></div>
-            <div>Max Patients: <span class="text-slate-100"><%= schedule.max_patients %></span></div>
+  <div class="grid md:grid-cols-2 gap-6 items-start">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+      <h2 class="text-lg font-semibold text-white mb-4">Add Schedule</h2>
+      <%= form_with(model: @schedule, url: doctor_schedules_path, class: "space-y-4") do |f| %>
+        <div>
+          <%= f.label :day_of_week, class: "block text-sm text-slate-200 mb-1" %>
+          <%= f.select :day_of_week, Date::DAYNAMES, {}, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <%= f.label :start_time, class: "block text-sm text-slate-200 mb-1" %>
+            <%= f.time_field :start_time, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
           </div>
+          <div>
+            <%= f.label :end_time, class: "block text-sm text-slate-200 mb-1" %>
+            <%= f.time_field :end_time, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+          </div>
+        </div>
+        <div>
+          <%= f.label :max_patients, class: "block text-sm text-slate-200 mb-1" %>
+          <%= f.number_field :max_patients, min: 1, class: "w-full rounded-lg border border-slate-700 bg-slate-800 text-slate-50 px-3 py-2" %>
+        </div>
+        <%= f.submit "Save Schedule", class: "rounded-lg bg-emerald-400 text-slate-900 font-semibold px-4 py-2 hover:bg-emerald-300 transition" %>
+      <% end %>
+    </div>
+
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+      <h2 class="text-lg font-semibold text-white mb-4">Your Schedules</h2>
+      <% if @schedules.any? %>
+        <div class="space-y-3">
+          <% @schedules.each do |schedule| %>
+            <div class="rounded-xl border border-slate-800 bg-slate-900 p-4 flex items-start justify-between text-slate-100">
+              <div>
+                <div class="font-semibold text-white text-lg"><%= schedule.day_of_week.titleize %></div>
+                <div class="text-sm text-slate-300 mt-2">
+                  <div>Time: <span class="text-slate-100"><%= schedule.start_time.strftime("%I:%M %p") %> - <%= schedule.end_time.strftime("%I:%M %p") %></span></div>
+                  <div>Max Patients: <span class="text-slate-100"><%= schedule.max_patients %></span></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <%= button_to "Delete", doctor_schedule_path(schedule), method: :delete, data: { confirm: "Delete this schedule?" }, class: "text-rose-300 hover:text-rose-200 text-sm" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="rounded-xl border border-slate-800 bg-slate-900 p-6 text-center text-slate-300">
+          <p>No schedules set yet.</p>
         </div>
       <% end %>
     </div>
-  <% else %>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-300">
-      <p>No schedules set yet.</p>
-    </div>
-  <% end %>
+  </div>
 </div>
